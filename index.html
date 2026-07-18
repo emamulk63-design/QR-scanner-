@@ -4,18 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>QR Pro Max - স্মার্ট স্ক্যানার</title>
-    
-    <!-- Libraries -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
-        /* ===== CSS VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
         :root {
             --bg-primary: #0a0a1a;
-            --bg-secondary: rgba(255,255,255,0.03);
-            --bg-card: rgba(255,255,255,0.06);
+            --bg-secondary: rgba(255, 255, 255, 0.03);
             --text-primary: #ffffff;
             --text-secondary: #a0a0c0;
             --accent: #6c5ce7;
@@ -23,29 +24,20 @@
             --danger: #ff6b6b;
             --success: #00d2a0;
             --warning: #fdcb6e;
-            --glass: rgba(255,255,255,0.07);
-            --glass-border: rgba(255,255,255,0.1);
-            --shadow: 0 8px 32px rgba(0,0,0,0.5);
+            --glass: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
             --radius: 16px;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .light-mode {
             --bg-primary: #f0f2f8;
-            --bg-secondary: rgba(0,0,0,0.02);
-            --bg-card: rgba(255,255,255,0.7);
             --text-primary: #1a1a2e;
             --text-secondary: #4a4a6a;
-            --glass: rgba(255,255,255,0.6);
-            --glass-border: rgba(0,0,0,0.08);
-            --shadow: 0 8px 32px rgba(0,0,0,0.08);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            --glass: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
         }
 
         body {
@@ -54,16 +46,21 @@
             min-height: 100vh;
             padding: 12px;
             transition: var(--transition);
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(108,92,231,0.08) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(0,210,255,0.05) 0%, transparent 50%);
+            background-image: radial-gradient(circle at 20% 30%, rgba(108, 92, 231, 0.06) 0%, transparent 50%);
         }
 
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
 
-        .container { max-width: 480px; margin: 0 auto; }
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
 
         /* ===== HEADER ===== */
         .header {
@@ -91,11 +88,11 @@
             justify-content: center;
             font-size: 1.2rem;
             color: white;
-            box-shadow: 0 4px 15px rgba(108,92,231,0.3);
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
         }
 
         .header-brand h1 {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 700;
             background: linear-gradient(135deg, var(--accent), var(--accent2));
             -webkit-background-clip: text;
@@ -125,14 +122,14 @@
             width: 36px;
             height: 36px;
             border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             cursor: pointer;
             transition: var(--transition);
         }
 
         .header-actions button:hover {
             transform: scale(1.05);
-            background: rgba(108,92,231,0.2);
+            background: rgba(108, 92, 231, 0.15);
         }
 
         /* ===== SCAN STATS ===== */
@@ -145,14 +142,20 @@
             border-radius: var(--radius);
             padding: 8px 14px;
             margin-bottom: 12px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             color: var(--text-secondary);
             flex-wrap: wrap;
             gap: 4px;
         }
 
-        .scan-stats span { display: flex; align-items: center; gap: 4px; }
-        .scan-stats strong { color: var(--text-primary); }
+        .scan-stats span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .scan-stats strong {
+            color: var(--text-primary);
+        }
 
         /* ===== SCANNER BOX ===== */
         .scanner-box {
@@ -186,11 +189,17 @@
             overflow: hidden;
             min-height: 260px;
             position: relative;
+            background: #000;
         }
 
-        #reader video { border-radius: 12px; width: 100%; }
+        #reader video {
+            border-radius: 12px;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-        /* Animated Scanner Line */
+        /* ===== SCANNER LINE ===== */
         .scanner-line {
             position: absolute;
             left: 8%;
@@ -200,15 +209,22 @@
             animation: scanMove 2.5s infinite ease-in-out;
             pointer-events: none;
             z-index: 10;
-            box-shadow: 0 0 20px rgba(0,210,255,0.2);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
         }
 
         @keyframes scanMove {
-            0%, 100% { top: 12%; opacity: 0.3; }
-            50% { top: 82%; opacity: 1; }
+            0%,
+            100% {
+                top: 12%;
+                opacity: 0.3;
+            }
+            50% {
+                top: 82%;
+                opacity: 1;
+            }
         }
 
-        /* Corner Markers */
+        /* ===== CORNERS ===== */
         .corner-marker {
             position: absolute;
             width: 18px;
@@ -219,11 +235,32 @@
             z-index: 5;
             opacity: 0.6;
         }
-        .corner-marker.tl { top: 14%; left: 8%; border-top-width: 2.5px; border-left-width: 2.5px; }
-        .corner-marker.tr { top: 14%; right: 8%; border-top-width: 2.5px; border-right-width: 2.5px; }
-        .corner-marker.bl { bottom: 14%; left: 8%; border-bottom-width: 2.5px; border-left-width: 2.5px; }
-        .corner-marker.br { bottom: 14%; right: 8%; border-bottom-width: 2.5px; border-right-width: 2.5px; }
+        .corner-marker.tl {
+            top: 14%;
+            left: 8%;
+            border-top-width: 2.5px;
+            border-left-width: 2.5px;
+        }
+        .corner-marker.tr {
+            top: 14%;
+            right: 8%;
+            border-top-width: 2.5px;
+            border-right-width: 2.5px;
+        }
+        .corner-marker.bl {
+            bottom: 14%;
+            left: 8%;
+            border-bottom-width: 2.5px;
+            border-left-width: 2.5px;
+        }
+        .corner-marker.br {
+            bottom: 14%;
+            right: 8%;
+            border-bottom-width: 2.5px;
+            border-right-width: 2.5px;
+        }
 
+        /* ===== STATUS ===== */
         .scan-status {
             text-align: center;
             padding: 8px 0 2px;
@@ -244,8 +281,15 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.3; transform: scale(0.7); }
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(0.7);
+            }
         }
 
         /* ===== TOOLBAR ===== */
@@ -265,7 +309,7 @@
             border: 1px solid var(--glass-border);
             border-radius: 10px;
             color: var(--text-primary);
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
@@ -278,7 +322,7 @@
 
         .scanner-toolbar button:hover,
         .scanner-toolbar label:hover {
-            background: rgba(108,92,231,0.15);
+            background: rgba(108, 92, 231, 0.15);
             transform: translateY(-1px);
         }
 
@@ -288,21 +332,13 @@
             border-color: var(--accent);
         }
 
-        .scanner-toolbar .file-label { flex: 1; min-width: 45px; }
-        .scanner-toolbar input[type="file"] { display: none; }
-
-        /* ===== CONTINUOUS SCAN MODE ===== */
-        .continuous-badge {
-            display: none;
-            background: var(--success);
-            color: white;
-            font-size: 0.6rem;
-            padding: 2px 10px;
-            border-radius: 20px;
-            margin-left: 6px;
+        .scanner-toolbar .file-label {
+            flex: 1;
+            min-width: 45px;
         }
-
-        .continuous-badge.active { display: inline-block; }
+        .scanner-toolbar input[type="file"] {
+            display: none;
+        }
 
         /* ===== RESULT BOX ===== */
         .result-box {
@@ -317,11 +353,19 @@
             box-shadow: var(--shadow);
         }
 
-        .result-box.active { display: block; }
+        .result-box.active {
+            display: block;
+        }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .result-header {
@@ -346,33 +390,12 @@
             color: white;
             padding: 2px 12px;
             border-radius: 20px;
-            font-size: 0.6rem;
+            font-size: 0.55rem;
             font-weight: 600;
         }
 
-        .result-actions-top {
-            display: flex;
-            gap: 4px;
-        }
-
-        .result-actions-top button {
-            background: none;
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 0.8rem;
-            padding: 4px 6px;
-            border-radius: 6px;
-            transition: var(--transition);
-        }
-
-        .result-actions-top button:hover {
-            background: var(--glass);
-            color: var(--text-primary);
-        }
-
         .result-content {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             word-break: break-all;
             padding: 10px;
             background: var(--bg-secondary);
@@ -391,16 +414,30 @@
             padding: 8px 12px;
             border-radius: 10px;
             margin-bottom: 10px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             align-items: center;
             gap: 8px;
             animation: slideUp 0.3s ease;
         }
 
-        .safety-warning.show { display: flex; }
-        .safety-warning.danger { background: rgba(255,107,107,0.12); border-left: 3px solid var(--danger); color: var(--danger); }
-        .safety-warning.success { background: rgba(0,210,160,0.12); border-left: 3px solid var(--success); color: var(--success); }
-        .safety-warning.warning { background: rgba(253,203,110,0.12); border-left: 3px solid var(--warning); color: var(--warning); }
+        .safety-warning.show {
+            display: flex;
+        }
+        .safety-warning.danger {
+            background: rgba(255, 107, 107, 0.12);
+            border-left: 3px solid var(--danger);
+            color: var(--danger);
+        }
+        .safety-warning.success {
+            background: rgba(0, 210, 160, 0.12);
+            border-left: 3px solid var(--success);
+            color: var(--success);
+        }
+        .safety-warning.warning {
+            background: rgba(253, 203, 110, 0.12);
+            border-left: 3px solid var(--warning);
+            color: var(--warning);
+        }
 
         /* Result Actions */
         .result-actions {
@@ -416,7 +453,7 @@
             border-radius: 8px;
             color: var(--text-primary);
             cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             transition: var(--transition);
             display: flex;
             align-items: center;
@@ -427,7 +464,7 @@
         }
 
         .result-actions button:hover {
-            background: rgba(108,92,231,0.15);
+            background: rgba(108, 92, 231, 0.15);
             transform: scale(1.02);
         }
 
@@ -436,10 +473,6 @@
             color: white;
             border-color: var(--accent);
         }
-
-        .result-actions .btn-primary:hover { background: #5a4bd1; }
-        .result-actions .btn-danger { background: var(--danger); color: white; border-color: var(--danger); }
-        .result-actions .btn-success { background: var(--success); color: white; border-color: var(--success); }
 
         /* ===== LOCATION MAP ===== */
         .location-map {
@@ -450,25 +483,20 @@
             height: 160px;
         }
 
-        .location-map.active { display: block; animation: slideUp 0.4s ease; }
-        .location-map iframe { width: 100%; height: 100%; border: none; }
-
-        /* ===== DUPLICATE WARNING ===== */
-        .duplicate-warning {
-            display: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            background: rgba(253,203,110,0.1);
-            color: var(--warning);
-            font-size: 0.7rem;
-            margin-bottom: 8px;
-            border-left: 3px solid var(--warning);
+        .location-map.active {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
-        .duplicate-warning.show { display: block; }
-
         /* ===== HISTORY ===== */
-        .history-section { margin-top: 16px; }
+        .history-section {
+            margin-top: 16px;
+        }
 
         .history-header {
             display: flex;
@@ -479,7 +507,7 @@
         }
 
         .history-header h3 {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-secondary);
             font-weight: 400;
             display: flex;
@@ -491,12 +519,7 @@
             background: var(--glass);
             padding: 0 10px;
             border-radius: 20px;
-            font-size: 0.65rem;
-        }
-
-        .history-header .fav-count {
             font-size: 0.6rem;
-            color: var(--warning);
         }
 
         .history-actions {
@@ -509,17 +532,18 @@
             border: none;
             color: var(--text-secondary);
             cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             padding: 3px 8px;
             border-radius: 6px;
             transition: var(--transition);
         }
 
-        .history-actions button:hover { background: var(--glass); }
-        .history-actions .danger-btn:hover { color: var(--danger); background: rgba(255,107,107,0.1); }
+        .history-actions button:hover {
+            background: var(--glass);
+        }
 
         .history-list {
-            max-height: 200px;
+            max-height: 180px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -531,7 +555,7 @@
             backdrop-filter: blur(10px);
             padding: 8px 12px;
             border-radius: 10px;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -543,10 +567,8 @@
 
         .history-item:hover {
             transform: translateX(4px);
-            background: rgba(108,92,231,0.08);
+            background: rgba(108, 92, 231, 0.08);
         }
-
-        .history-item.fav { border-left-color: var(--warning); }
 
         .history-item .text {
             flex: 1;
@@ -561,22 +583,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.55rem;
+            font-size: 0.5rem;
             color: var(--text-secondary);
             white-space: nowrap;
         }
 
-        .history-item .meta .fav-btn {
-            color: var(--text-secondary);
-            cursor: pointer;
-            background: none;
-            border: none;
-            font-size: 0.7rem;
-            transition: var(--transition);
-        }
-
-        .history-item .meta .fav-btn.active { color: var(--warning); }
-        .history-item .meta .del-btn {
+        .history-item .del-btn {
             color: var(--danger);
             cursor: pointer;
             background: none;
@@ -588,39 +600,7 @@
             text-align: center;
             padding: 16px;
             color: var(--text-secondary);
-            font-size: 0.8rem;
-        }
-
-        /* ===== SEARCH ===== */
-        .search-box {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-
-        .search-box input {
-            flex: 1;
-            padding: 6px 12px;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.8rem;
-            outline: none;
-            transition: var(--transition);
-        }
-
-        .search-box input:focus { border-color: var(--accent); }
-        .search-box input::placeholder { color: var(--text-secondary); }
-
-        .search-box button {
-            padding: 6px 12px;
-            background: var(--accent);
-            border: none;
-            border-radius: 8px;
-            color: white;
-            cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 0.75rem;
         }
 
         /* ===== TOAST ===== */
@@ -635,7 +615,7 @@
             color: var(--text-primary);
             padding: 10px 20px;
             border-radius: 25px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             display: none;
             z-index: 999;
             animation: slideUp 0.4s ease;
@@ -643,14 +623,16 @@
             max-width: 90%;
         }
 
-        .toast.show { display: block; }
+        .toast.show {
+            display: block;
+        }
 
         /* ===== SETTINGS MODAL ===== */
         .settings-modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.6);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(10px);
             z-index: 1000;
             padding: 16px;
@@ -658,11 +640,18 @@
             justify-content: center;
         }
 
-        .settings-modal.show { display: flex; animation: fadeIn 0.3s ease; }
+        .settings-modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
 
         @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
         }
 
         .settings-modal .modal-content {
@@ -684,7 +673,9 @@
             margin-bottom: 14px;
         }
 
-        .settings-modal .modal-header h2 { font-size: 1rem; }
+        .settings-modal .modal-header h2 {
+            font-size: 0.95rem;
+        }
         .settings-modal .modal-header .close {
             background: none;
             border: none;
@@ -701,12 +692,19 @@
             border-bottom: 1px solid var(--glass-border);
         }
 
-        .settings-item:last-child { border-bottom: none; }
+        .settings-item:last-child {
+            border-bottom: none;
+        }
 
-        .settings-item .label { font-size: 0.8rem; }
-        .settings-item .desc { font-size: 0.65rem; color: var(--text-secondary); }
+        .settings-item .label {
+            font-size: 0.75rem;
+        }
+        .settings-item .desc {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+        }
 
-        /* Toggle Switch */
+        /* Toggle */
         .toggle {
             width: 40px;
             height: 22px;
@@ -719,7 +717,10 @@
             flex-shrink: 0;
         }
 
-        .toggle.active { background: var(--accent); border-color: var(--accent); }
+        .toggle.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
         .toggle .knob {
             width: 16px;
             height: 16px;
@@ -731,1299 +732,797 @@
             transition: var(--transition);
         }
 
-        .toggle.active .knob { left: 20px; }
-
-        /* ===== PIN LOCK ===== */
-        .pin-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(20px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 20px;
+        .toggle.active .knob {
+            left: 20px;
         }
-
-        .pin-overlay.show { display: flex; }
-
-        .pin-overlay h2 { font-size: 1.2rem; color: white; }
-        .pin-overlay p { color: #999; font-size: 0.8rem; }
-
-        .pin-dots {
-            display: flex;
-            gap: 12px;
-        }
-
-        .pin-dots .dot {
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            border: 2px solid #666;
-            transition: var(--transition);
-        }
-
-        .pin-dots .dot.filled { background: var(--accent); border-color: var(--accent); }
-
-        .pin-pad {
-            display: grid;
-            grid-template-columns: repeat(3, 60px);
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .pin-pad button {
-            padding: 14px;
-            background: var(--glass);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            color: white;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .pin-pad button:hover { background: rgba(108,92,231,0.2); transform: scale(1.05); }
-        .pin-pad .clear-btn { background: rgba(255,107,107,0.1); color: var(--danger); }
-
-        /* ===== QR GENERATOR ===== */
-        .qr-generator {
-            display: none;
-            margin-top: 12px;
-            padding: 14px;
-            background: var(--glass);
-            border-radius: var(--radius);
-            border: 1px solid var(--glass-border);
-        }
-
-        .qr-generator.show { display: block; animation: slideUp 0.4s ease; }
-
-        .qr-generator input {
-            width: 100%;
-            padding: 8px 12px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--glass-border);
-            border-radius: 8px;
-            color: var(--text-primary);
-            font-size: 0.8rem;
-            margin-bottom: 8px;
-            outline: none;
-        }
-
-        .qr-generator input:focus { border-color: var(--accent); }
-        .qr-generator #qrOutput { text-align: center; margin-top: 8px; }
-        .qr-generator #qrOutput canvas { max-width: 100%; border-radius: 8px; }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 400px) {
-            .header-brand h1 { font-size: 1rem; }
-            .header-actions button { width: 32px; height: 32px; font-size: 0.75rem; }
-            .scanner-toolbar button { font-size: 0.6rem; padding: 5px 8px; min-width: 35px; }
-            .result-actions button { font-size: 0.6rem; padding: 5px 8px; min-width: 40px; }
-            .pin-pad { grid-template-columns: repeat(3, 50px); gap: 8px; }
-            .pin-pad button { padding: 12px; font-size: 1rem; }
+            .header-brand h1 {
+                font-size: 0.95rem;
+            }
+            .header-actions button {
+                width: 32px;
+                height: 32px;
+                font-size: 0.75rem;
+            }
+            .scanner-toolbar button {
+                font-size: 0.55rem;
+                padding: 5px 8px;
+                min-width: 35px;
+            }
+            .result-actions button {
+                font-size: 0.55rem;
+                padding: 5px 8px;
+                min-width: 40px;
+            }
         }
 
-        /* ===== PWA ===== */
-        @media (display-mode: standalone) {
-            .header { padding-top: 20px; }
-        }
-
-        /* ===== FAVORITE FILTER ===== */
-        .filter-badge {
-            font-size: 0.55rem;
-            padding: 2px 8px;
+        /* ===== CAMERA INDICATOR ===== */
+        .camera-indicator {
+            display: inline-block;
+            padding: 2px 10px;
             border-radius: 20px;
+            font-size: 0.55rem;
             background: var(--glass);
-            cursor: pointer;
-            transition: var(--transition);
+            border: 1px solid var(--glass-border);
         }
 
-        .filter-badge.active { background: var(--warning); color: #1a1a2e; }
+        .camera-indicator .fa-camera {
+            margin-right: 4px;
+        }
     </style>
 </head>
 <body>
 
-<div class="container" id="app">
-    <!-- HEADER -->
-    <header class="header">
-        <div class="header-brand">
-            <div class="logo"><i class="fas fa-qrcode"></i></div>
-            <div>
-                <h1>QR Pro Max <span class="badge">v4.0</span></h1>
-            </div>
-        </div>
-        <div class="header-actions">
-            <button id="fullscreenBtn" title="ফুল স্ক্রিন"><i class="fas fa-expand"></i></button>
-            <button id="settingsBtn" title="সেটিংস"><i class="fas fa-sliders-h"></i></button>
-            <button id="themeToggle" title="থিম"><i class="fas fa-moon"></i></button>
-        </div>
-    </header>
-
-    <!-- SCAN STATS -->
-    <div class="scan-stats">
-        <span><i class="fas fa-camera"></i> স্ক্যান: <strong id="scanCount">0</strong></span>
-        <span><i class="fas fa-star" style="color:var(--warning);"></i> ফেভ: <strong id="favCount">0</strong></span>
-        <span><i class="fas fa-clock"></i> <span id="lastScan">-</span></span>
-        <span id="continuousStatus" style="display:none;"><i class="fas fa-infinity"></i> কন্টিনিউয়াস</span>
-    </div>
-
-    <!-- SCANNER -->
-    <div class="scanner-box" id="scannerBox">
-        <div id="reader"></div>
-        <div class="scanner-line"></div>
-        <div class="corner-marker tl"></div>
-        <div class="corner-marker tr"></div>
-        <div class="corner-marker bl"></div>
-        <div class="corner-marker br"></div>
-        <div class="scan-status">
-            <span class="dot"></span>
-            <span id="statusText">ক্যামেরা চালু হচ্ছে...</span>
-            <span class="continuous-badge" id="continuousBadge"><i class="fas fa-infinity"></i> কন্টিনিউয়াস</span>
-        </div>
-
-        <!-- Toolbar -->
-        <div class="scanner-toolbar">
-            <button id="flashBtn"><i class="fas fa-bolt"></i> <span>ফ্ল্যাশ</span></button>
-            <button id="cameraSwitch"><i class="fas fa-sync-alt"></i> <span>ক্যামেরা</span></button>
-            <button id="zoomIn"><i class="fas fa-plus-circle"></i> <span>জুম+</span></button>
-            <button id="zoomOut"><i class="fas fa-minus-circle"></i> <span>জুম-</span></button>
-            <button id="continuousBtn"><i class="fas fa-infinity"></i> <span>সতত</span></button>
-            <label class="file-label" for="fileInput">
-                <i class="fas fa-image"></i> <span>ছবি</span>
-            </label>
-            <input type="file" id="fileInput" accept="image/*">
-        </div>
-    </div>
-
-    <!-- QR GENERATOR -->
-    <div class="qr-generator" id="qrGenerator">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <span style="font-size:0.8rem;"><i class="fas fa-qrcode"></i> QR জেনারেটর</span>
-            <button id="closeGenerator" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;">✕</button>
-        </div>
-        <input type="text" id="qrInput" placeholder="QR কোড তৈরি করতে টেক্সট লিখুন...">
-        <button id="generateBtn" style="width:100%;padding:8px;background:var(--accent);border:none;border-radius:8px;color:white;cursor:pointer;">জেনারেট করুন</button>
-        <div id="qrOutput"></div>
-    </div>
-
-    <!-- RESULT -->
-    <div class="result-box" id="resultBox">
-        <div class="result-header">
-            <div class="result-type">
-                <i class="fas fa-tag"></i>
-                <span>টাইপ: </span>
-                <span class="type-badge" id="resultTypeBadge">টেক্সট</span>
-            </div>
-            <div class="result-actions-top">
-                <button id="favoriteResult" title="ফেভারিট"><i class="fas fa-star"></i></button>
-                <button id="closeResult"><i class="fas fa-times"></i></button>
-            </div>
-        </div>
-        <div class="duplicate-warning" id="duplicateWarning">
-            <i class="fas fa-copy"></i> এই QR কোড আগেও স্ক্যান করা হয়েছে!
-        </div>
-        <div class="result-content" id="resultContent"></div>
-        <div class="safety-warning" id="safetyWarning">
-            <i class="fas fa-shield-alt"></i>
-            <span id="safetyText"></span>
-        </div>
-        <div class="location-map" id="locationMap">
-            <iframe id="mapIframe" src=""></iframe>
-        </div>
-        <div class="result-actions">
-            <button id="copyResult"><i class="fas fa-copy"></i> কপি</button>
-            <button id="openLink"><i class="fas fa-external-link-alt"></i> ওপেন</button>
-            <button id="shareResult"><i class="fas fa-share-alt"></i> শেয়ার</button>
-            <button id="saveHistoryBtn"><i class="fas fa-bookmark"></i> সেভ</button>
-            <button id="speakResult"><i class="fas fa-volume-up"></i> শুনুন</button>
-            <button id="translateResult"><i class="fas fa-language"></i> অনুবাদ</button>
-            <button id="downloadReport"><i class="fas fa-file-pdf"></i> রিপোর্ট</button>
-        </div>
-    </div>
-
-    <!-- HISTORY -->
-    <section class="history-section">
-        <div class="history-header">
-            <h3>
-                <i class="fas fa-history"></i> ইতিহাস
-                <span class="count" id="historyCount">0</span>
-                <span class="fav-count" id="favCountBadge">⭐ 0</span>
-            </h3>
-            <div class="history-actions">
-                <span class="filter-badge" id="favFilter"><i class="fas fa-star"></i> ফেভ</span>
-                <button id="exportHistory"><i class="fas fa-download"></i></button>
-                <button class="danger-btn" id="clearHistory"><i class="fas fa-trash"></i></button>
-            </div>
-        </div>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="🔍 ইতিহাসে খুঁজুন...">
-            <button id="searchBtn"><i class="fas fa-search"></i></button>
-        </div>
-        <div class="history-list" id="historyList">
-            <div class="history-empty">কোনো স্ক্যান ইতিহাস নেই</div>
-        </div>
-    </section>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<!-- SETTINGS MODAL -->
-<div class="settings-modal" id="settingsModal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2><i class="fas fa-sliders-h"></i> সেটিংস</h2>
-            <button class="close" id="closeSettings"><i class="fas fa-times"></i></button>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-copy"></i> অটো কপি</div><div class="desc">স্ক্যান হলে自動 কপি করবে</div></div>
-            <div class="toggle" id="autoCopyToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-external-link-alt"></i> অটো ওপেন URL</div><div class="desc">লিংক স্ক্যান হলে自動 খুলবে</div></div>
-            <div class="toggle active" id="autoOpenToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-bell"></i> ভাইব্রেশন</div><div class="desc">স্ক্যান সফল হলে ভাইব্রেট করবে</div></div>
-            <div class="toggle active" id="vibrateToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-volume-up"></i> বিপ সাউন্ড</div><div class="desc">স্ক্যান সফল হলে বিপ শব্দ</div></div>
-            <div class="toggle active" id="soundToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-shield-alt"></i> সেফটি চেক</div><div class="desc">সন্দেহজনক লিংক চেক করবে</div></div>
-            <div class="toggle active" id="safetyToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-flag"></i> ডুপ্লিকেট চেক</div><div class="desc">একই QR বার বার স্ক্যান চিহ্নিত করবে</div></div>
-            <div class="toggle active" id="duplicateToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-lock"></i> PIN লক</div><div class="desc">অ্যাপ খুলতে PIN প্রয়োজন</div></div>
-            <div class="toggle" id="pinToggle"><div class="knob"></div></div>
-        </div>
-        <div class="settings-item" id="pinSettings" style="display:none;">
-            <div><div class="label"><i class="fas fa-key"></i> PIN পরিবর্তন</div><div class="desc">বর্তমান PIN: <span id="currentPinDisplay">****</span></div></div>
-            <button id="changePinBtn" style="padding:4px 12px;background:var(--accent);border:none;border-radius:6px;color:white;cursor:pointer;font-size:0.7rem;">পরিবর্তন</button>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-qrcode"></i> QR জেনারেটর</div><div class="desc">টেক্সট থেকে QR কোড তৈরি করুন</div></div>
-            <button id="showGeneratorBtn" style="padding:4px 12px;background:var(--accent);border:none;border-radius:6px;color:white;cursor:pointer;font-size:0.7rem;">খুলুন</button>
-        </div>
-        <div class="settings-item">
-            <div><div class="label"><i class="fas fa-file-alt"></i> স্ক্যান রিপোর্ট</div><div class="desc">সমস্ত স্ক্যানের PDF রিপোর্ট</div></div>
-            <button id="downloadFullReport" style="padding:4px 12px;background:var(--success);border:none;border-radius:6px;color:white;cursor:pointer;font-size:0.7rem;">ডাউনলোড</button>
-        </div>
-    </div>
-</div>
-
-<!-- PIN OVERLAY -->
-<div class="pin-overlay" id="pinOverlay">
-    <div style="text-align:center;">
-        <div style="width:60px;height:60px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 12px;color:white;">
-            <i class="fas fa-lock"></i>
-        </div>
-        <h2>PIN লক</h2>
-        <p>অ্যাপ খুলতে আপনার PIN দিন</p>
-    </div>
-    <div class="pin-dots" id="pinDots">
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-        <div class="dot"></div>
-    </div>
-    <div class="pin-pad" id="pinPad">
-        <button data-value="1">1</button>
-        <button data-value="2">2</button>
-        <button data-value="3">3</button>
-        <button data-value="4">4</button>
-        <button data-value="5">5</button>
-        <button data-value="6">6</button>
-        <button data-value="7">7</button>
-        <button data-value="8">8</button>
-        <button data-value="9">9</button>
-        <button data-value="clear" class="clear-btn"><i class="fas fa-arrow-left"></i></button>
-        <button data-value="0">0</button>
-        <button data-value="enter" style="background:var(--success);color:white;">✓</button>
-    </div>
-    <p id="pinError" style="color:var(--danger);font-size:0.8rem;min-height:20px;"></p>
-</div>
-
-<script>
-(function() {
-    'use strict';
-
-    // ========== CONSTANTS ==========
-    const STORAGE_KEY = 'qr_pro_max_history';
-    const SETTINGS_KEY = 'qr_pro_max_settings';
-    const SCAN_COUNT_KEY = 'qr_pro_max_scan_count';
-    const FAV_KEY = 'qr_pro_max_favs';
-    const PIN_KEY = 'qr_pro_max_pin';
-
-    // ========== STATE ==========
-    let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    let favorites = JSON.parse(localStorage.getItem(FAV_KEY)) || [];
-    let scanCount = parseInt(localStorage.getItem(SCAN_COUNT_KEY)) || 0;
-    let storedPin = localStorage.getItem(PIN_KEY) || '';
-    let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {
-        autoCopy: false,
-        autoOpen: true,
-        vibrate: true,
-        sound: true,
-        safety: true,
-        duplicateCheck: true,
-        pinLock: false
-    };
-
-    let currentResult = '';
-    let currentType = 'text';
-    let currentFav = false;
-    let isScanning = false;
-    let isContinuous = false;
-    let html5QrCode = null;
-    let facing = 'environment';
-    let flashOn = false;
-    let zoom = 1.0;
-    let darkMode = true;
-    let pinEntry = [];
-    let isPinVerified = false;
-
-    // ========== DOM REFS ==========
-    const $ = id => document.getElementById(id);
-    const readerEl = $('reader');
-    const statusText = $('statusText');
-    const resultBox = $('resultBox');
-    const resultContent = $('resultContent');
-    const resultTypeBadge = $('resultTypeBadge');
-    const safetyWarning = $('safetyWarning');
-    const safetyText = $('safetyText');
-    const locationMap = $('locationMap');
-    const mapIframe = $('mapIframe');
-    const historyList = $('historyList');
-    const historyCount = $('historyCount');
-    const favCount = $('favCount');
-    const favCountBadge = $('favCountBadge');
-    const scanCountEl = $('scanCount');
-    const lastScanEl = $('lastScan');
-    const toast = $('toast');
-    const settingsModal = $('settingsModal');
-    const duplicateWarning = $('duplicateWarning');
-    const continuousBadge = $('continuousBadge');
-    const continuousStatus = $('continuousStatus');
-    const qrGenerator = $('qrGenerator');
-    const qrOutput = $('qrOutput');
-    const pinOverlay = $('pinOverlay');
-    const pinDots = $('pinDots');
-    const pinError = $('pinError');
-
-    // ========== TOAST ==========
-    let toastTimer = null;
-
-    function showToast(msg) {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    // ========== BEEP SOUND ==========
-    function playBeep() {
-        if (!settings.sound) return;
-        try {
-            const ctx = new(window.AudioContext || window.webkitAudioContext)();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.frequency.value = 800;
-            osc.type = 'sine';
-            gain.gain.value = 0.12;
-            osc.start();
-            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
-            osc.stop(ctx.currentTime + 0.08);
-        } catch (e) {}
-    }
-
-    // ========== QR TYPE DETECTION ==========
-    function detectType(text) {
-        if (/^https?:\/\//i.test(text)) return 'Website';
-        if (/^mailto:/i.test(text)) return 'Email';
-        if (/^tel:/i.test(text)) return 'Phone';
-        if (/^sms:/i.test(text)) return 'SMS';
-        if (/^geo:/i.test(text) || /@-?\d+\.\d+,-?\d+\.\d+/.test(text) || /maps\.google\.com/i.test(text)) return 'Location';
-        if (/upi:/i.test(text) || /paytm/i.test(text) || /phonepe/i.test(text) || /gpay/i.test(text)) return 'UPI/Payment';
-        if (/^WIFI:/i.test(text) || /^wifi:/i.test(text)) return 'Wi-Fi';
-        return 'Text';
-    }
-
-    function isLocationQR(text) {
-        return /geo:/i.test(text) || /@-?\d+\.\d+,-?\d+\.\d+/.test(text) || /maps\.google\.com/i.test(text);
-    }
-
-    function isURL(text) {
-        return /^https?:\/\//i.test(text);
-    }
-
-    // ========== SAFETY CHECK ==========
-    function checkSafety(url) {
-        if (!settings.safety) {
-            safetyWarning.classList.remove('show');
-            return;
-        }
-        try {
-            const u = new URL(url);
-            if (u.protocol !== 'https:') {
-                safetyWarning.className = 'safety-warning show warning';
-                safetyText.textContent = '⚠️ সতর্কতা: এই লিংকটি HTTPS নয়! তথ্য নিরাপদ নাও হতে পারে।';
-                return;
-            }
-            const suspicious = [
-                'bit.ly', 'tinyurl', 'short', 'shorturl', 'goo.gl', 'rb.gy', 'cutt.ly', 'ow.ly',
-                'is.gd', 'buff.ly', 'adf.ly', 'shorte.st', 'bitly', 'tiny.cc', 'clck.ru', 'l1nq.com',
-                'qr.ae', 'qr.net', 'qrs.ly', 'scn.bz', 's.id', 'surl.li', 't.co', 'u.to', 'v.gd',
-                'x.co', 'zpr.io', 'vk.com', 'facebook.com', 'twitter.com', 'instagram.com'
-            ];
-            if (suspicious.some(s => url.toLowerCase().includes(s))) {
-                safetyWarning.className = 'safety-warning show danger';
-                safetyText.textContent = '⚠️ সতর্কতা: এই লিংকটি সন্দেহজনক হতে পারে! সাবধানতার সাথে খুলুন।';
-            } else {
-                safetyWarning.className = 'safety-warning show success';
-                safetyText.textContent = '✅ এই লিংকটি নিরাপদ মনে হচ্ছে।';
-            }
-        } catch (e) {
-            safetyWarning.classList.remove('show');
-        }
-    }
-
-    // ========== DUPLICATE CHECK ==========
-    function isDuplicate(text) {
-        if (!settings.duplicateCheck) return false;
-        return history.some(item => item.text === text);
-    }
-
-    // ========== LOCATION MAP ==========
-    function showLocationMap(text) {
-        let src = '';
-        const m = text.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-        if (m) {
-            src = `https://maps.google.com/maps?q=${m[1]},${m[2]}&z=15&output=embed`;
-        } else if (text.includes('geo:')) {
-            const g = text.replace('geo:', '').split('?')[0].split(',');
-            if (g.length >= 2) src = `https://maps.google.com/maps?q=${g[0]},${g[1]}&z=15&output=embed`;
-        } else {
-            src = `https://maps.google.com/maps?q=${encodeURIComponent(text)}&output=embed`;
-        }
-        if (src) {
-            mapIframe.src = src;
-            locationMap.classList.add('active');
-        }
-    }
-
-    // ========== DISPLAY RESULT ==========
-    function displayResult(text) {
-        currentResult = text;
-        currentType = detectType(text);
-        const isFav = favorites.includes(text);
-        currentFav = isFav;
-
-        resultContent.textContent = text;
-        resultTypeBadge.textContent = currentType;
-        resultBox.classList.add('active');
-        safetyWarning.classList.remove('show');
-        locationMap.classList.remove('active');
-        duplicateWarning.classList.remove('show');
-
-        // Duplicate check
-        if (isDuplicate(text)) {
-            duplicateWarning.classList.add('show');
-        }
-
-        // Location
-        if (isLocationQR(text)) {
-            showLocationMap(text);
-        }
-
-        // Safety
-        if (isURL(text)) {
-            checkSafety(text);
-        }
-
-        // Auto copy
-        if (settings.autoCopy) {
-            navigator.clipboard.writeText(text).catch(() => {});
-            showToast('✅ অটো কপি করা হয়েছে');
-        }
-
-        // Auto open
-        if (settings.autoOpen && isURL(text)) {
-            setTimeout(() => window.open(text, '_blank'), 600);
-        }
-
-        // Vibrate
-        if (settings.vibrate && navigator.vibrate) {
-            navigator.vibrate(100);
-        }
-
-        // Beep
-        playBeep();
-
-        // Update stats
-        scanCount++;
-        localStorage.setItem(SCAN_COUNT_KEY, scanCount);
-        scanCountEl.textContent = scanCount;
-        const now = new Date();
-        lastScanEl.textContent = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
-
-        // Update favorite button
-        updateFavoriteButton();
-
-        // Add to history (if not duplicate or if continuous mode)
-        if (!isDuplicate(text) || isContinuous) {
-            addHistory(text);
-        } else {
-            showToast('ℹ️ ডুপ্লিকেট স্ক্যান (ইতিহাসে নেই)');
-        }
-    }
-
-    // ========== FAVORITE BUTTON ==========
-    function updateFavoriteButton() {
-        const btn = $('favoriteResult');
-        if (currentFav) {
-            btn.innerHTML = '<i class="fas fa-star" style="color:var(--warning);"></i>';
-            btn.title = 'ফেভারিট থেকে রিমুভ';
-        } else {
-            btn.innerHTML = '<i class="fas fa-star"></i>';
-            btn.title = 'ফেভারিট যোগ করুন';
-        }
-    }
-
-    // ========== HISTORY ==========
-    function addHistory(text) {
-        const now = new Date();
-        const isFav = favorites.includes(text);
-        history.push({
-            text: text,
-            time: now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }),
-            timestamp: now.getTime(),
-            type: detectType(text),
-            fav: isFav
-        });
-        if (history.length > 200) history.shift();
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-        renderHistory();
-    }
-
-    function renderHistory(filter = 'all', search = '') {
-        historyList.innerHTML = '';
-        let filtered = [...history];
-
-        // Filter by favorites
-        if (filter === 'fav') {
-            filtered = filtered.filter(item => favorites.includes(item.text));
-        }
-
-        // Search
-        if (search.trim()) {
-            const s = search.toLowerCase().trim();
-            filtered = filtered.filter(item => item.text.toLowerCase().includes(s));
-        }
-
-        if (filtered.length === 0) {
-            historyList.innerHTML = '<div class="history-empty">কোনো ইতিহাস নেই</div>';
-            historyCount.textContent = '0';
-            favCount.textContent = favorites.length;
-            favCountBadge.textContent = `⭐ ${favorites.length}`;
-            return;
-        }
-
-        const reversed = [...filtered].reverse();
-        reversed.forEach((item, idx) => {
-            const div = document.createElement('div');
-            div.className = 'history-item' + (item.fav ? ' fav' : '');
-            const realIdx = history.indexOf(item);
-            const txt = item.text.length > 45 ? item.text.substring(0, 45) + '...' : item.text;
-            div.innerHTML = `
-                <span class="text" title="${item.text}">${txt}</span>
-                <div class="meta">
-                    <span>${item.time}</span>
-                    <button class="fav-btn ${item.fav ? 'active' : ''}" data-index="${realIdx}"><i class="fas fa-star"></i></button>
-                    <button class="del-btn" data-index="${realIdx}"><i class="fas fa-times"></i></button>
+    <div class="container">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-brand">
+                <div class="logo"><i class="fas fa-qrcode"></i></div>
+                <div>
+                    <h1>QR Pro <span class="badge">v4.1</span></h1>
                 </div>
-            `;
-            // Fav toggle
-            div.querySelector('.fav-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(e.currentTarget.dataset.index);
-                toggleFavorite(idx);
-            });
-            // Delete
-            div.querySelector('.del-btn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                const idx = parseInt(e.currentTarget.dataset.index);
-                history.splice(idx, 1);
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-                renderHistory(document.querySelector('.filter-badge.active')?.id === 'favFilter' ? 'fav' : 'all', $('searchInput').value);
-                showToast('ডিলিট করা হয়েছে');
-            });
-            // Click to view
-            div.addEventListener('click', () => {
-                displayResult(item.text);
-            });
-            historyList.appendChild(div);
-        });
+            </div>
+            <div class="header-actions">
+                <button id="settingsBtn" title="সেটিংস"><i class="fas fa-sliders-h"></i></button>
+                <button id="themeToggle" title="থিম"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
 
-        historyCount.textContent = filtered.length;
-        favCount.textContent = favorites.length;
-        favCountBadge.textContent = `⭐ ${favorites.length}`;
-    }
+        <!-- SCAN STATS -->
+        <div class="scan-stats">
+            <span><i class="fas fa-camera"></i> স্ক্যান: <strong id="scanCount">0</strong></span>
+            <span><i class="fas fa-clock"></i> <span id="lastScan">-</span></span>
+            <span class="camera-indicator" id="cameraIndicator"><i class="fas fa-camera"></i> <span id="cameraLabel">ব্যাক</span></span>
+        </div>
 
-    // ========== FAVORITES ==========
-    function toggleFavorite(index) {
-        const item = history[index];
-        if (!item) return;
-        const idx = favorites.indexOf(item.text);
-        if (idx > -1) {
-            favorites.splice(idx, 1);
-            item.fav = false;
-            showToast('⭐ ফেভারিট থেকে রিমুভ করা হয়েছে');
-        } else {
-            favorites.push(item.text);
-            item.fav = true;
-            showToast('⭐ ফেভারিট যোগ করা হয়েছে');
-        }
-        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-        renderHistory(document.querySelector('.filter-badge.active')?.id === 'favFilter' ? 'fav' : 'all', $('searchInput').value);
-        if (currentResult && favorites.includes(currentResult)) {
-            currentFav = true;
-            updateFavoriteButton();
-        } else if (currentResult) {
-            currentFav = false;
-            updateFavoriteButton();
-        }
-    }
+        <!-- SCANNER -->
+        <div class="scanner-box" id="scannerBox">
+            <div id="reader"></div>
+            <div class="scanner-line"></div>
+            <div class="corner-marker tl"></div>
+            <div class="corner-marker tr"></div>
+            <div class="corner-marker bl"></div>
+            <div class="corner-marker br"></div>
+            <div class="scan-status">
+                <span class="dot"></span>
+                <span id="statusText">ক্যামেরা চালু হচ্ছে...</span>
+            </div>
 
-    // ========== SCANNER ==========
-    function startScanner() {
-        if (html5QrCode) {
-            html5QrCode.stop().catch(() => {});
-            html5QrCode.clear().catch(() => {});
-        }
+            <!-- Toolbar -->
+            <div class="scanner-toolbar">
+                <button id="flashBtn"><i class="fas fa-bolt"></i> <span>ফ্ল্যাশ</span></button>
+                <button id="cameraSwitch"><i class="fas fa-sync-alt"></i> <span>ক্যামেরা</span></button>
+                <button id="zoomIn"><i class="fas fa-plus-circle"></i> <span>জুম+</span></button>
+                <button id="zoomOut"><i class="fas fa-minus-circle"></i> <span>জুম-</span></button>
+                <label class="file-label" for="fileInput">
+                    <i class="fas fa-image"></i> <span>ছবি</span>
+                </label>
+                <input type="file" id="fileInput" accept="image/*">
+            </div>
+        </div>
 
-        statusText.textContent = 'ক্যামেরা চালু হচ্ছে...';
-        html5QrCode = new Html5Qrcode("reader");
-        const config = {
-            fps: 25,
-            qrbox: { width: 250, height: 250 },
-            aspectRatio: 1.0
-        };
+        <!-- RESULT -->
+        <div class="result-box" id="resultBox">
+            <div class="result-header">
+                <div class="result-type">
+                    <i class="fas fa-tag"></i>
+                    <span>টাইপ: </span>
+                    <span class="type-badge" id="resultTypeBadge">টেক্সট</span>
+                </div>
+                <button id="closeResult" style="background:none;border:none;color:var(--text-secondary);cursor:pointer;font-size:1.1rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+            <div class="safety-warning" id="safetyWarning">
+                <i class="fas fa-shield-alt"></i>
+                <span id="safetyText"></span>
+            </div>
+            <div class="location-map" id="locationMap">
+                <iframe id="mapIframe" src=""></iframe>
+            </div>
+            <div class="result-actions">
+                <button id="copyResult"><i class="fas fa-copy"></i> কপি</button>
+                <button id="openLink"><i class="fas fa-external-link-alt"></i> ওপেন</button>
+                <button id="shareResult"><i class="fas fa-share-alt"></i> শেয়ার</button>
+                <button id="saveHistoryBtn"><i class="fas fa-bookmark"></i> সেভ</button>
+                <button id="speakResult"><i class="fas fa-volume-up"></i> শুনুন</button>
+            </div>
+        </div>
 
-        html5QrCode.start({ facingMode: facing }, config,
-            // On success
-            (decodedText) => {
-                if (isScanning && !isContinuous) return;
-                isScanning = true;
-                if (html5QrCode && !isContinuous) {
-                    html5QrCode.stop().catch(() => {});
-                }
-                statusText.textContent = '✅ স্ক্যান সম্পন্ন!';
-                displayResult(decodedText);
-                if (!isContinuous) {
-                    setTimeout(() => {
-                        isScanning = false;
-                        startScanner();
-                    }, 2500);
-                } else {
-                    isScanning = false;
-                }
-            },
-            // On failure
-            () => {}
-        ).then(() => {
-            statusText.textContent = 'QR কোড স্ক্যান করুন';
-            isScanning = false;
-            if (isContinuous) {
-                continuousBadge.classList.add('active');
-                continuousStatus.style.display = 'inline';
+        <!-- HISTORY -->
+        <section class="history-section">
+            <div class="history-header">
+                <h3>
+                    <i class="fas fa-history"></i> ইতিহাস
+                    <span class="count" id="historyCount">0</span>
+                </h3>
+                <div class="history-actions">
+                    <button id="exportHistory"><i class="fas fa-download"></i></button>
+                    <button class="danger-btn" id="clearHistory"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">কোনো স্ক্যান ইতিহাস নেই</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sliders-h"></i> সেটিংস</h2>
+                <button class="close" id="closeSettings"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-item">
+                <div><div class="label"><i class="fas fa-copy"></i> অটো কপি</div><div class="desc">স্ক্যান হলে自動 কপি করবে</div></div>
+                <div class="toggle" id="autoCopyToggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-item">
+                <div><div class="label"><i class="fas fa-external-link-alt"></i> অটো ওপেন URL</div><div class="desc">লিংক স্ক্যান হলে自動 খুলবে</div></div>
+                <div class="toggle active" id="autoOpenToggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-item">
+                <div><div class="label"><i class="fas fa-bell"></i> ভাইব্রেশন</div><div class="desc">স্ক্যান সফল হলে ভাইব্রেট করবে</div></div>
+                <div class="toggle active" id="vibrateToggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-item">
+                <div><div class="label"><i class="fas fa-volume-up"></i> বিপ সাউন্ড</div><div class="desc">স্ক্যান সফল হলে বিপ শব্দ</div></div>
+                <div class="toggle active" id="soundToggle"><div class="knob"></div></div>
+            </div>
+            <div class="settings-item">
+                <div><div class="label"><i class="fas fa-shield-alt"></i> সেফটি চেক</div><div class="desc">সন্দেহজনক লিংক চেক করবে</div></div>
+                <div class="toggle active" id="safetyToggle"><div class="knob"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ========== CONSTANTS ==========
+            const STORAGE_KEY = 'qr_pro_history';
+            const SETTINGS_KEY = 'qr_pro_settings';
+            const SCAN_COUNT_KEY = 'qr_pro_scan_count';
+
+            // ========== STATE ==========
+            let history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            let scanCount = parseInt(localStorage.getItem(SCAN_COUNT_KEY)) || 0;
+            let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {
+                autoCopy: false,
+                autoOpen: true,
+                vibrate: true,
+                sound: true,
+                safety: true
+            };
+
+            let currentResult = '';
+            let currentType = 'text';
+            let isScanning = false;
+            let html5QrCode = null;
+            let facing = 'environment'; // 'environment' or 'user'
+            let flashOn = false;
+            let zoom = 1.0;
+            let darkMode = true;
+            let isRestarting = false;
+
+            // ========== DOM REFS ==========
+            const $ = id => document.getElementById(id);
+            const statusText = $('statusText');
+            const resultBox = $('resultBox');
+            const resultContent = $('resultContent');
+            const resultTypeBadge = $('resultTypeBadge');
+            const safetyWarning = $('safetyWarning');
+            const safetyText = $('safetyText');
+            const locationMap = $('locationMap');
+            const mapIframe = $('mapIframe');
+            const historyList = $('historyList');
+            const historyCount = $('historyCount');
+            const scanCountEl = $('scanCount');
+            const lastScanEl = $('lastScan');
+            const toast = $('toast');
+            const settingsModal = $('settingsModal');
+            const cameraLabel = $('cameraLabel');
+
+            // ========== TOAST ==========
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
             }
-        }).catch((err) => {
-            console.error(err);
-            statusText.textContent = '❌ ক্যামেরা অ্যাক্সেস ব্যর্থ!';
-            showToast('ক্যামেরা অনুমতি দিন বা ছবি আপলোড করুন');
-            // Try front camera as fallback
-            setTimeout(() => {
-                if (!html5QrCode) return;
-                html5QrCode.start({ facingMode: 'user' }, config,
-                    (decodedText) => {
-                        if (isScanning && !isContinuous) return;
+
+            // ========== BEEP SOUND ==========
+            function playBeep() {
+                if (!settings.sound) return;
+                try {
+                    const ctx = new(window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.frequency.value = 800;
+                    osc.type = 'sine';
+                    gain.gain.value = 0.10;
+                    osc.start();
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+                    osc.stop(ctx.currentTime + 0.08);
+                } catch (e) {}
+            }
+
+            // ========== QR TYPE DETECTION ==========
+            function detectType(text) {
+                if (/^https?:\/\//i.test(text)) return 'Website';
+                if (/^mailto:/i.test(text)) return 'Email';
+                if (/^tel:/i.test(text)) return 'Phone';
+                if (/^sms:/i.test(text)) return 'SMS';
+                if (/^geo:/i.test(text) || /@-?\d+\.\d+,-?\d+\.\d+/.test(text) || /maps\.google\.com/i.test(text)) return 'Location';
+                if (/upi:/i.test(text) || /paytm/i.test(text) || /phonepe/i.test(text) || /gpay/i.test(text)) return 'UPI/Payment';
+                if (/^WIFI:/i.test(text) || /^wifi:/i.test(text)) return 'Wi-Fi';
+                return 'Text';
+            }
+
+            function isLocationQR(text) {
+                return /geo:/i.test(text) || /@-?\d+\.\d+,-?\d+\.\d+/.test(text) || /maps\.google\.com/i.test(text);
+            }
+
+            function isURL(text) {
+                return /^https?:\/\//i.test(text);
+            }
+
+            // ========== SAFETY CHECK ==========
+            function checkSafety(url) {
+                if (!settings.safety) {
+                    safetyWarning.classList.remove('show');
+                    return;
+                }
+                try {
+                    const u = new URL(url);
+                    if (u.protocol !== 'https:') {
+                        safetyWarning.className = 'safety-warning show warning';
+                        safetyText.textContent = '⚠️ সতর্কতা: এই লিংকটি HTTPS নয়!';
+                        return;
+                    }
+                    const suspicious = ['bit.ly', 'tinyurl', 'short', 'goo.gl', 'rb.gy', 'cutt.ly', 'ow.ly',
+                        'is.gd', 'buff.ly', 'adf.ly', 'shorte.st', 'bitly', 'tiny.cc', 'clck.ru'
+                    ];
+                    if (suspicious.some(s => url.toLowerCase().includes(s))) {
+                        safetyWarning.className = 'safety-warning show danger';
+                        safetyText.textContent = '⚠️ সতর্কতা: এই লিংকটি সন্দেহজনক!';
+                    } else {
+                        safetyWarning.className = 'safety-warning show success';
+                        safetyText.textContent = '✅ এই লিংকটি নিরাপদ মনে হচ্ছে।';
+                    }
+                } catch (e) {
+                    safetyWarning.classList.remove('show');
+                }
+            }
+
+            // ========== LOCATION MAP ==========
+            function showLocationMap(text) {
+                let src = '';
+                const m = text.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+                if (m) {
+                    src = `https://maps.google.com/maps?q=${m[1]},${m[2]}&z=15&output=embed`;
+                } else if (text.includes('geo:')) {
+                    const g = text.replace('geo:', '').split('?')[0].split(',');
+                    if (g.length >= 2) src = `https://maps.google.com/maps?q=${g[0]},${g[1]}&z=15&output=embed`;
+                } else {
+                    src = `https://maps.google.com/maps?q=${encodeURIComponent(text)}&output=embed`;
+                }
+                if (src) {
+                    mapIframe.src = src;
+                    locationMap.classList.add('active');
+                }
+            }
+
+            // ========== DISPLAY RESULT ==========
+            function displayResult(text) {
+                currentResult = text;
+                currentType = detectType(text);
+
+                resultContent.textContent = text;
+                resultTypeBadge.textContent = currentType;
+                resultBox.classList.add('active');
+                safetyWarning.classList.remove('show');
+                locationMap.classList.remove('active');
+
+                if (isLocationQR(text)) {
+                    showLocationMap(text);
+                }
+
+                if (isURL(text)) {
+                    checkSafety(text);
+                }
+
+                if (settings.autoCopy) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                    showToast('✅ অটো কপি করা হয়েছে');
+                }
+
+                if (settings.autoOpen && isURL(text)) {
+                    setTimeout(() => window.open(text, '_blank'), 500);
+                }
+
+                if (settings.vibrate && navigator.vibrate) {
+                    navigator.vibrate(80);
+                }
+
+                playBeep();
+
+                scanCount++;
+                localStorage.setItem(SCAN_COUNT_KEY, scanCount);
+                scanCountEl.textContent = scanCount;
+                const now = new Date();
+                lastScanEl.textContent = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' });
+
+                addHistory(text);
+            }
+
+            // ========== HISTORY ==========
+            function addHistory(text) {
+                const now = new Date();
+                history.push({
+                    text: text,
+                    time: now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }),
+                    timestamp: now.getTime(),
+                    type: detectType(text)
+                });
+                if (history.length > 100) history.shift();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+                renderHistory();
+            }
+
+            function renderHistory() {
+                historyList.innerHTML = '';
+                if (history.length === 0) {
+                    historyList.innerHTML = '<div class="history-empty">কোনো ইতিহাস নেই</div>';
+                    historyCount.textContent = '0';
+                    return;
+                }
+
+                const reversed = [...history].reverse();
+                reversed.forEach((item, idx) => {
+                    const div = document.createElement('div');
+                    div.className = 'history-item';
+                    const realIdx = history.length - 1 - idx;
+                    const txt = item.text.length > 40 ? item.text.substring(0, 40) + '...' : item.text;
+                    div.innerHTML = `
+                        <span class="text" title="${item.text}">${txt}</span>
+                        <div class="meta">
+                            <span>${item.time}</span>
+                            <button class="del-btn" data-index="${realIdx}"><i class="fas fa-times"></i></button>
+                        </div>
+                    `;
+                    div.querySelector('.del-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(e.currentTarget.dataset.index);
+                        history.splice(idx, 1);
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+                        renderHistory();
+                        showToast('ডিলিট করা হয়েছে');
+                    });
+                    div.addEventListener('click', () => {
+                        displayResult(item.text);
+                    });
+                    historyList.appendChild(div);
+                });
+
+                historyCount.textContent = history.length;
+            }
+
+            // ========== SCANNER - FIXED VERSION ==========
+            function startScanner() {
+                if (isRestarting) return;
+                if (html5QrCode) {
+                    try {
+                        html5QrCode.stop().catch(() => {});
+                        html5QrCode.clear().catch(() => {});
+                    } catch (e) {}
+                    html5QrCode = null;
+                }
+
+                statusText.textContent = '📷 ক্যামেরা চালু হচ্ছে...';
+                const readerElement = document.getElementById('reader');
+
+                // Clear previous content
+                readerElement.innerHTML = '';
+
+                html5QrCode = new Html5Qrcode("reader");
+
+                const config = {
+                    fps: 20,
+                    qrbox: { width: 250, height: 250 },
+                    aspectRatio: 1.0
+                };
+
+                const facingMode = facing;
+
+                html5QrCode.start({ facingMode: facingMode }, config,
+                    // On success
+                    function onSuccess(decodedText) {
+                        if (isScanning) return;
                         isScanning = true;
-                        if (html5QrCode && !isContinuous) {
-                            html5QrCode.stop().catch(() => {});
+
+                        // Stop scanner briefly
+                        if (html5QrCode) {
+                            try {
+                                html5QrCode.stop().catch(() => {});
+                            } catch (e) {}
                         }
+
                         statusText.textContent = '✅ স্ক্যান সম্পন্ন!';
                         displayResult(decodedText);
-                        if (!isContinuous) {
-                            setTimeout(() => {
-                                isScanning = false;
-                                startScanner();
-                            }, 2500);
-                        } else {
+
+                        // Restart after delay
+                        setTimeout(() => {
                             isScanning = false;
-                        }
+                            if (!resultBox.classList.contains('active')) {
+                                startScanner();
+                            } else {
+                                // If result is showing, restart when closed
+                                const checkResult = setInterval(() => {
+                                    if (!resultBox.classList.contains('active')) {
+                                        clearInterval(checkResult);
+                                        startScanner();
+                                    }
+                                }, 500);
+                            }
+                        }, 2000);
                     },
-                    () => {}
+                    // On failure
+                    function onError() {}
                 ).then(() => {
-                    statusText.textContent = 'QR কোড স্ক্যান করুন (ফ্রন্ট)';
+                    statusText.textContent = '📷 QR কোড স্ক্যান করুন';
                     isScanning = false;
-                    if (isContinuous) {
-                        continuousBadge.classList.add('active');
-                        continuousStatus.style.display = 'inline';
-                    }
-                }).catch(() => {
-                    statusText.textContent = '❌ ক্যামেরা কাজ করছে না';
+                    updateCameraLabel();
+                }).catch((err) => {
+                    console.error('Scanner error:', err);
+                    statusText.textContent = '❌ ক্যামেরা অ্যাক্সেস ব্যর্থ!';
+                    showToast('ক্যামেরা অনুমতি দিন বা ছবি আপলোড করুন');
+
+                    // Try fallback
+                    setTimeout(() => {
+                        if (!html5QrCode) return;
+                        const fallbackConfig = {
+                            fps: 15,
+                            qrbox: { width: 200, height: 200 },
+                            aspectRatio: 1.0
+                        };
+                        html5QrCode.start({ facingMode: 'user' }, fallbackConfig,
+                            function onSuccess(decodedText) {
+                                if (isScanning) return;
+                                isScanning = true;
+                                if (html5QrCode) {
+                                    try { html5QrCode.stop().catch(() => {}); } catch (e) {}
+                                }
+                                statusText.textContent = '✅ স্ক্যান সম্পন্ন!';
+                                displayResult(decodedText);
+                                setTimeout(() => {
+                                    isScanning = false;
+                                    if (!resultBox.classList.contains('active')) {
+                                        startScanner();
+                                    }
+                                }, 2000);
+                            },
+                            function onError() {}
+                        ).then(() => {
+                            statusText.textContent = '📷 QR কোড স্ক্যান করুন (ফ্রন্ট)';
+                            isScanning = false;
+                            facing = 'user';
+                            updateCameraLabel();
+                        }).catch(() => {
+                            statusText.textContent = '❌ ক্যামেরা কাজ করছে না';
+                        });
+                    }, 1500);
                 });
-            }, 1000);
-        });
-    }
-
-    function stopScanner() {
-        if (html5QrCode) {
-            html5QrCode.stop().catch(() => {});
-            html5QrCode.clear().catch(() => {});
-        }
-        isScanning = false;
-        continuousBadge.classList.remove('active');
-        continuousStatus.style.display = 'none';
-    }
-
-    // ========== PIN LOCK ==========
-    function checkPin() {
-        if (!settings.pinLock || storedPin === '' || isPinVerified) {
-            pinOverlay.classList.remove('show');
-            return true;
-        }
-        pinOverlay.classList.add('show');
-        return false;
-    }
-
-    function verifyPin(entry) {
-        if (entry.join('') === storedPin) {
-            isPinVerified = true;
-            pinOverlay.classList.remove('show');
-            pinEntry = [];
-            updatePinDots();
-            showToast('✅ PIN সঠিক!');
-            return true;
-        } else {
-            pinError.textContent = '❌ ভুল PIN! আবার চেষ্টা করুন।';
-            pinEntry = [];
-            updatePinDots();
-            return false;
-        }
-    }
-
-    function updatePinDots() {
-        const dots = pinDots.querySelectorAll('.dot');
-        dots.forEach((dot, i) => {
-            dot.classList.toggle('filled', i < pinEntry.length);
-        });
-    }
-
-    // ========== QR GENERATOR ==========
-    function generateQR(text) {
-        if (!text.trim()) {
-            showToast('টেক্সট লিখুন');
-            return;
-        }
-        qrOutput.innerHTML = '';
-        const canvas = document.createElement('canvas');
-        canvas.id = 'qrCanvas';
-        qrOutput.appendChild(canvas);
-        // Simple QR generation using API
-        const img = document.createElement('img');
-        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(text)}`;
-        img.style.width = '200px';
-        img.style.height = '200px';
-        img.style.borderRadius = '10px';
-        img.style.background = 'white';
-        img.style.padding = '10px';
-        qrOutput.innerHTML = '';
-        qrOutput.appendChild(img);
-        const downloadBtn = document.createElement('button');
-        downloadBtn.textContent = '📥 ডাউনলোড QR';
-        downloadBtn.style.cssText =
-            'margin-top:8px;padding:6px 16px;background:var(--accent);border:none;border-radius:8px;color:white;cursor:pointer;font-size:0.75rem;';
-        downloadBtn.onclick = () => {
-            const a = document.createElement('a');
-            a.href = img.src;
-            a.download = `qr_${Date.now()}.png`;
-            a.click();
-        };
-        qrOutput.appendChild(downloadBtn);
-        showToast('✅ QR কোড তৈরি হয়েছে!');
-    }
-
-    // ========== REPORT ==========
-    function generateReport() {
-        if (history.length === 0) {
-            showToast('কোনো ইতিহাস নেই');
-            return;
-        }
-        let report = '=== QR স্ক্যান রিপোর্ট ===\n';
-        report += `তারিখ: ${new Date().toLocaleDateString('bn-BD')}\n`;
-        report += `মোট স্ক্যান: ${history.length}\n`;
-        report += `ফেভারিট: ${favorites.length}\n`;
-        report += `------------------------\n\n`;
-        history.forEach((item, i) => {
-            report += `${i+1}. ${item.text}\n`;
-            report += `   টাইপ: ${item.type} | সময়: ${item.time}${item.fav ? ' ⭐' : ''}\n\n`;
-        });
-        const blob = new Blob([report], { type: 'text/plain' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `scan_report_${new Date().toISOString().slice(0,10)}.txt`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('✅ রিপোর্ট ডাউনলোড হয়েছে');
-    }
-
-    // ========== TRANSLATE ==========
-    function translateText(text) {
-        if (!text) return;
-        // Open Google Translate
-        window.open(`https://translate.google.com/?text=${encodeURIComponent(text)}`, '_blank');
-        showToast('🌐 গুগল ট্রান্সলেট খোলা হয়েছে');
-    }
-
-    // ========== EVENT LISTENERS ==========
-
-    // Flash
-    $('flashBtn').addEventListener('click', function() {
-        flashOn = !flashOn;
-        this.classList.toggle('active');
-        if (html5QrCode) {
-            try {
-                html5QrCode.applyVideoConstraints({ advanced: [{ torch: flashOn }] });
-            } catch (e) {}
-        }
-        showToast(flashOn ? '🔦 ফ্ল্যাশ অন' : '🔦 ফ্ল্যাশ অফ');
-    });
-
-    // Camera switch
-    $('cameraSwitch').addEventListener('click', function() {
-        facing = facing === 'environment' ? 'user' : 'environment';
-        showToast(facing === 'environment' ? '📷 ব্যাক ক্যামেরা' : '📷 ফ্রন্ট ক্যামেরা');
-        stopScanner();
-        setTimeout(startScanner, 300);
-    });
-
-    // Zoom
-    $('zoomIn').addEventListener('click', function() {
-        zoom = Math.min(zoom + 0.2, 3.0);
-        if (html5QrCode) {
-            try { html5QrCode.applyVideoConstraints({ advanced: [{ zoom: zoom }] }); } catch (e) {}
-        }
-        showToast(`🔍 জুম: ${Math.round(zoom * 100)}%`);
-    });
-
-    $('zoomOut').addEventListener('click', function() {
-        zoom = Math.max(zoom - 0.2, 0.5);
-        if (html5QrCode) {
-            try { html5QrCode.applyVideoConstraints({ advanced: [{ zoom: zoom }] }); } catch (e) {}
-        }
-        showToast(`🔍 জুম: ${Math.round(zoom * 100)}%`);
-    });
-
-    // Continuous mode
-    $('continuousBtn').addEventListener('click', function() {
-        isContinuous = !isContinuous;
-        this.classList.toggle('active');
-        if (isContinuous) {
-            showToast('♾️ কন্টিনিউয়াস মোড অন');
-            continuousBadge.classList.add('active');
-            continuousStatus.style.display = 'inline';
-        } else {
-            showToast('⏹️ কন্টিনিউয়াস মোড অফ');
-            continuousBadge.classList.remove('active');
-            continuousStatus.style.display = 'none';
-        }
-        // Restart scanner
-        stopScanner();
-        setTimeout(startScanner, 300);
-    });
-
-    // File upload
-    $('fileInput').addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        stopScanner();
-        statusText.textContent = '⏳ ছবি প্রসেস করা হচ্ছে...';
-        const tempReader = new Html5Qrcode("reader");
-        tempReader.scanFile(file, true)
-            .then(decodedText => {
-                statusText.textContent = '✅ ছবি থেকে স্ক্যান সম্পন্ন!';
-                displayResult(decodedText);
-                tempReader.clear().catch(() => {});
-                setTimeout(startScanner, 2000);
-            })
-            .catch(() => {
-                statusText.textContent = '❌ QR কোড খুঁজে পাওয়া যায়নি';
-                showToast('ভালো মানের ছবি দিন');
-                setTimeout(startScanner, 2000);
-            });
-        this.value = '';
-    });
-
-    // Close result
-    $('closeResult').addEventListener('click', function() {
-        resultBox.classList.remove('active');
-        locationMap.classList.remove('active');
-        safetyWarning.classList.remove('show');
-        duplicateWarning.classList.remove('show');
-    });
-
-    // Copy
-    $('copyResult').addEventListener('click', function() {
-        if (!currentResult) return;
-        navigator.clipboard.writeText(currentResult)
-            .then(() => showToast('✅ কপি করা হয়েছে!'))
-            .catch(() => {
-                const ta = document.createElement('textarea');
-                ta.value = currentResult;
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                ta.remove();
-                showToast('✅ কপি করা হয়েছে!');
-            });
-    });
-
-    // Open
-    $('openLink').addEventListener('click', function() {
-        if (!currentResult) return;
-        if (isURL(currentResult)) {
-            window.open(currentResult, '_blank');
-        } else if (isLocationQR(currentResult)) {
-            window.open(`https://maps.google.com/?q=${encodeURIComponent(currentResult)}`, '_blank');
-        } else {
-            window.open(`https://${currentResult}`, '_blank');
-        }
-    });
-
-    // Share
-    $('shareResult').addEventListener('click', function() {
-        if (!currentResult) return;
-        if (navigator.share) {
-            navigator.share({ title: 'QR স্ক্যান ফলাফল', text: currentResult }).catch(() => {});
-        } else {
-            showToast('শেয়ার সাপোর্টেড নয়');
-        }
-    });
-
-    // Save to history
-    $('saveHistoryBtn').addEventListener('click', function() {
-        if (!currentResult) return;
-        addHistory(currentResult);
-        showToast('✅ ইতিহাসে সেভ করা হয়েছে');
-    });
-
-    // Speak
-    $('speakResult').addEventListener('click', function() {
-        if (!currentResult) return;
-        if ('speechSynthesis' in window) {
-            const u = new SpeechSynthesisUtterance(currentResult);
-            u.lang = 'bn-BD';
-            speechSynthesis.speak(u);
-            showToast('🔊 পড়া শুরু হয়েছে');
-        } else {
-            showToast('ভয়েস রিডিং সাপোর্টেড নয়');
-        }
-    });
-
-    // Translate
-    $('translateResult').addEventListener('click', function() {
-        if (!currentResult) return;
-        translateText(currentResult);
-    });
-
-    // Favorite result
-    $('favoriteResult').addEventListener('click', function() {
-        if (!currentResult) return;
-        const idx = favorites.indexOf(currentResult);
-        if (idx > -1) {
-            favorites.splice(idx, 1);
-            currentFav = false;
-            showToast('⭐ ফেভারিট থেকে রিমুভ');
-        } else {
-            favorites.push(currentResult);
-            currentFav = true;
-            showToast('⭐ ফেভারিট যোগ করা হয়েছে');
-        }
-        localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-        // Update history items
-        history.forEach(item => {
-            if (item.text === currentResult) {
-                item.fav = currentFav;
             }
-        });
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-        updateFavoriteButton();
-        renderHistory(document.querySelector('.filter-badge.active')?.id === 'favFilter' ? 'fav' : 'all', $('searchInput').value);
-    });
 
-    // Download report
-    $('downloadReport').addEventListener('click', generateReport);
-
-    // History actions
-    $('clearHistory').addEventListener('click', function() {
-        if (history.length === 0) return;
-        if (confirm('সব ইতিহাস মুছে ফেলবেন?')) {
-            history = [];
-            favorites = [];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-            localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
-            renderHistory();
-            showToast('ইতিহাস ক্লিয়ার করা হয়েছে');
-        }
-    });
-
-    // Export
-    $('exportHistory').addEventListener('click', function() {
-        if (history.length === 0) {
-            showToast('কোনো ইতিহাস নেই');
-            return;
-        }
-        let csv = 'সিরিয়াল,টেক্সট,টাইপ,সময়,ফেভারিট\n';
-        history.forEach((item, i) => {
-            csv +=
-                `${i+1},"${item.text.replace(/"/g, '""')}",${item.type},${item.time},${item.fav ? 'হ্যাঁ' : 'না'}\n`;
-        });
-        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `qr_history_${new Date().toISOString().slice(0,10)}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('✅ CSV এক্সপোর্ট করা হয়েছে');
-    });
-
-    // Favorite filter
-    document.getElementById('favFilter').addEventListener('click', function() {
-        this.classList.toggle('active');
-        const filter = this.classList.contains('active') ? 'fav' : 'all';
-        renderHistory(filter, $('searchInput').value);
-    });
-
-    // Search
-    $('searchBtn').addEventListener('click', function() {
-        const filter = document.querySelector('.filter-badge.active')?.id === 'favFilter' ? 'fav' : 'all';
-        renderHistory(filter, $('searchInput').value);
-    });
-
-    $('searchInput').addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') {
-            const filter = document.querySelector('.filter-badge.active')?.id === 'favFilter' ? 'fav' : 'all';
-            renderHistory(filter, this.value);
-        }
-    });
-
-    // Theme
-    $('themeToggle').addEventListener('click', function() {
-        darkMode = !darkMode;
-        document.body.classList.toggle('light-mode', !darkMode);
-        this.innerHTML = darkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
-        localStorage.setItem('qr_theme', darkMode ? 'dark' : 'light');
-    });
-
-    // Fullscreen
-    $('fullscreenBtn').addEventListener('click', function() {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen().catch(() => {});
-            showToast('⛶ ফুলস্ক্রিন অন');
-        } else {
-            document.exitFullscreen().catch(() => {});
-            showToast('⛶ ফুলস্ক্রিন অফ');
-        }
-    });
-
-    // Settings
-    $('settingsBtn').addEventListener('click', function() {
-        settingsModal.classList.add('show');
-    });
-
-    $('closeSettings').addEventListener('click', function() {
-        settingsModal.classList.remove('show');
-    });
-
-    settingsModal.addEventListener('click', function(e) {
-        if (e.target === this) this.classList.remove('show');
-    });
-
-    // QR Generator
-    $('showGeneratorBtn').addEventListener('click', function() {
-        settingsModal.classList.remove('show');
-        qrGenerator.classList.toggle('show');
-        if (qrGenerator.classList.contains('show')) {
-            $('qrInput').focus();
-        }
-    });
-
-    $('closeGenerator').addEventListener('click', function() {
-        qrGenerator.classList.remove('show');
-    });
-
-    $('generateBtn').addEventListener('click', function() {
-        generateQR($('qrInput').value);
-    });
-
-    $('qrInput').addEventListener('keyup', function(e) {
-        if (e.key === 'Enter') generateQR(this.value);
-    });
-
-    // Full report download
-    $('downloadFullReport').addEventListener('click', function() {
-        settingsModal.classList.remove('show');
-        generateReport();
-    });
-
-    // ========== TOGGLE SETTINGS ==========
-    const toggleMap = {
-        'autoCopyToggle': 'autoCopy',
-        'autoOpenToggle': 'autoOpen',
-        'vibrateToggle': 'vibrate',
-        'soundToggle': 'sound',
-        'safetyToggle': 'safety',
-        'duplicateToggle': 'duplicateCheck',
-        'pinToggle': 'pinLock'
-    };
-
-    Object.keys(toggleMap).forEach(id => {
-        const el = document.getElementById(id);
-        const key = toggleMap[id];
-        if (settings[key]) el.classList.add('active');
-        el.addEventListener('click', function() {
-            this.classList.toggle('active');
-            settings[key] = this.classList.contains('active');
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-            showToast(settings[key] ? '✅ অন' : '⛔ অফ');
-
-            // PIN settings visibility
-            if (key === 'pinLock') {
-                document.getElementById('pinSettings').style.display = settings.pinLock ? 'flex' : 'none';
-                if (!settings.pinLock) {
-                    isPinVerified = false;
-                    pinOverlay.classList.remove('show');
-                } else if (storedPin === '') {
-                    // Set default PIN
-                    storedPin = '1234';
-                    localStorage.setItem(PIN_KEY, storedPin);
-                    showToast('🔑 ডিফল্ট PIN: 1234');
-                    document.getElementById('currentPinDisplay').textContent = '1234';
+            // ========== STOP SCANNER ==========
+            function stopScanner() {
+                if (html5QrCode) {
+                    try {
+                        html5QrCode.stop().catch(() => {});
+                        html5QrCode.clear().catch(() => {});
+                    } catch (e) {}
+                    html5QrCode = null;
                 }
+                isScanning = false;
             }
-        });
-    });
 
-    // PIN change
-    document.getElementById('changePinBtn').addEventListener('click', function() {
-        const newPin = prompt('নতুন ৪-ডিজিটের PIN লিখুন:');
-        if (newPin && /^\d{4}$/.test(newPin)) {
-            storedPin = newPin;
-            localStorage.setItem(PIN_KEY, storedPin);
-            document.getElementById('currentPinDisplay').textContent = '****';
-            showToast('✅ PIN পরিবর্তন করা হয়েছে');
-        } else if (newPin !== null) {
-            showToast('❌ ৪-ডিজিটের PIN দিন');
-        }
-    });
+            // ========== SWITCH CAMERA - FIXED ==========
+            function switchCamera() {
+                if (isRestarting) return;
+                isRestarting = true;
 
-    // ========== PIN PAD ==========
-    document.querySelectorAll('.pin-pad button').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const val = this.dataset.value;
-            if (val === 'clear') {
-                pinEntry.pop();
-                updatePinDots();
-                pinError.textContent = '';
-            } else if (val === 'enter') {
-                if (pinEntry.length === 4) {
-                    verifyPin(pinEntry);
+                stopScanner();
+
+                // Toggle facing
+                if (facing === 'environment') {
+                    facing = 'user';
                 } else {
-                    pinError.textContent = '❌ ৪-ডিজিট PIN দিন';
+                    facing = 'environment';
                 }
-            } else {
-                if (pinEntry.length < 4) {
-                    pinEntry.push(val);
-                    updatePinDots();
-                    pinError.textContent = '';
-                    if (pinEntry.length === 4) {
-                        // Auto verify
-                        setTimeout(() => verifyPin(pinEntry), 300);
+
+                showToast(facing === 'environment' ? '📷 ব্যাক ক্যামেরা' : '📷 ফ্রন্ট ক্যামেরা');
+                updateCameraLabel();
+
+                // Clear reader
+                document.getElementById('reader').innerHTML = '';
+
+                // Start with new facing
+                setTimeout(() => {
+                    isRestarting = false;
+                    startScanner();
+                }, 400);
+            }
+
+            function updateCameraLabel() {
+                cameraLabel.textContent = facing === 'environment' ? 'ব্যাক' : 'ফ্রন্ট';
+            }
+
+            // ========== EVENT LISTENERS ==========
+
+            // Flash
+            $('flashBtn').addEventListener('click', function() {
+                flashOn = !flashOn;
+                this.classList.toggle('active');
+                if (html5QrCode) {
+                    try {
+                        html5QrCode.applyVideoConstraints({ advanced: [{ torch: flashOn }] });
+                    } catch (e) {}
+                }
+                showToast(flashOn ? '🔦 ফ্ল্যাশ অন' : '🔦 ফ্ল্যাশ অফ');
+            });
+
+            // Camera Switch - FIXED
+            $('cameraSwitch').addEventListener('click', function() {
+                switchCamera();
+            });
+
+            // Zoom
+            $('zoomIn').addEventListener('click', function() {
+                zoom = Math.min(zoom + 0.2, 3.0);
+                if (html5QrCode) {
+                    try { html5QrCode.applyVideoConstraints({ advanced: [{ zoom: zoom }] }); } catch (e) {}
+                }
+                showToast(`🔍 জুম: ${Math.round(zoom * 100)}%`);
+            });
+
+            $('zoomOut').addEventListener('click', function() {
+                zoom = Math.max(zoom - 0.2, 0.5);
+                if (html5QrCode) {
+                    try { html5QrCode.applyVideoConstraints({ advanced: [{ zoom: zoom }] }); } catch (e) {}
+                }
+                showToast(`🔍 জুম: ${Math.round(zoom * 100)}%`);
+            });
+
+            // File upload
+            $('fileInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                stopScanner();
+                statusText.textContent = '⏳ ছবি প্রসেস করা হচ্ছে...';
+                const tempReader = new Html5Qrcode("reader");
+                tempReader.scanFile(file, true)
+                    .then(decodedText => {
+                        statusText.textContent = '✅ ছবি থেকে স্ক্যান সম্পন্ন!';
+                        displayResult(decodedText);
+                        tempReader.clear().catch(() => {});
+                        setTimeout(startScanner, 2000);
+                    })
+                    .catch(() => {
+                        statusText.textContent = '❌ QR কোড খুঁজে পাওয়া যায়নি';
+                        showToast('ভালো মানের ছবি দিন');
+                        setTimeout(startScanner, 2000);
+                    });
+                this.value = '';
+            });
+
+            // Close result
+            $('closeResult').addEventListener('click', function() {
+                resultBox.classList.remove('active');
+                locationMap.classList.remove('active');
+                safetyWarning.classList.remove('show');
+                // Restart scanner if not already running
+                if (!html5QrCode) {
+                    setTimeout(startScanner, 300);
+                }
+            });
+
+            // Copy
+            $('copyResult').addEventListener('click', function() {
+                if (!currentResult) return;
+                navigator.clipboard.writeText(currentResult)
+                    .then(() => showToast('✅ কপি করা হয়েছে!'))
+                    .catch(() => {
+                        const ta = document.createElement('textarea');
+                        ta.value = currentResult;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                        showToast('✅ কপি করা হয়েছে!');
+                    });
+            });
+
+            // Open
+            $('openLink').addEventListener('click', function() {
+                if (!currentResult) return;
+                if (isURL(currentResult)) {
+                    window.open(currentResult, '_blank');
+                } else if (isLocationQR(currentResult)) {
+                    window.open(`https://maps.google.com/?q=${encodeURIComponent(currentResult)}`, '_blank');
+                } else {
+                    window.open(`https://${currentResult}`, '_blank');
+                }
+            });
+
+            // Share
+            $('shareResult').addEventListener('click', function() {
+                if (!currentResult) return;
+                if (navigator.share) {
+                    navigator.share({ title: 'QR স্ক্যান ফলাফল', text: currentResult }).catch(() => {});
+                } else {
+                    showToast('শেয়ার সাপোর্টেড নয়');
+                }
+            });
+
+            // Save
+            $('saveHistoryBtn').addEventListener('click', function() {
+                if (!currentResult) return;
+                addHistory(currentResult);
+                showToast('✅ ইতিহাসে সেভ করা হয়েছে');
+            });
+
+            // Speak
+            $('speakResult').addEventListener('click', function() {
+                if (!currentResult) return;
+                if ('speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(currentResult);
+                    u.lang = 'bn-BD';
+                    speechSynthesis.speak(u);
+                } else {
+                    showToast('ভয়েস রিডিং সাপোর্টেড নয়');
+                }
+            });
+
+            // History actions
+            $('clearHistory').addEventListener('click', function() {
+                if (history.length === 0) return;
+                if (confirm('সব ইতিহাস মুছে ফেলবেন?')) {
+                    history = [];
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+                    renderHistory();
+                    showToast('ইতিহাস ক্লিয়ার করা হয়েছে');
+                }
+            });
+
+            $('exportHistory').addEventListener('click', function() {
+                if (history.length === 0) {
+                    showToast('কোনো ইতিহাস নেই');
+                    return;
+                }
+                let csv = 'সিরিয়াল,টেক্সট,টাইপ,সময়\n';
+                history.forEach((item, i) => {
+                    csv += `${i+1},"${item.text.replace(/"/g, '""')}",${item.type},${item.time}\n`;
+                });
+                const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `qr_history_${new Date().toISOString().slice(0,10)}.csv`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('✅ CSV এক্সপোর্ট করা হয়েছে');
+            });
+
+            // Theme
+            $('themeToggle').addEventListener('click', function() {
+                darkMode = !darkMode;
+                document.body.classList.toggle('light-mode', !darkMode);
+                this.innerHTML = darkMode ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+                localStorage.setItem('qr_theme', darkMode ? 'dark' : 'light');
+            });
+
+            // Settings
+            $('settingsBtn').addEventListener('click', function() {
+                settingsModal.classList.add('show');
+            });
+
+            $('closeSettings').addEventListener('click', function() {
+                settingsModal.classList.remove('show');
+            });
+
+            settingsModal.addEventListener('click', function(e) {
+                if (e.target === this) this.classList.remove('show');
+            });
+
+            // ========== TOGGLE SETTINGS ==========
+            const toggleMap = {
+                'autoCopyToggle': 'autoCopy',
+                'autoOpenToggle': 'autoOpen',
+                'vibrateToggle': 'vibrate',
+                'soundToggle': 'sound',
+                'safetyToggle': 'safety'
+            };
+
+            Object.keys(toggleMap).forEach(id => {
+                const el = document.getElementById(id);
+                const key = toggleMap[id];
+                if (settings[key]) el.classList.add('active');
+                el.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                    settings[key] = this.classList.contains('active');
+                    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+                    showToast(settings[key] ? '✅ অন' : '⛔ অফ');
+                });
+            });
+
+            // ========== INIT ==========
+            // Theme
+            if (localStorage.getItem('qr_theme') === 'light') {
+                darkMode = false;
+                document.body.classList.add('light-mode');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            renderHistory();
+            scanCountEl.textContent = scanCount;
+
+            // Start scanner
+            setTimeout(startScanner, 500);
+
+            // ========== VISIBILITY ==========
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    stopScanner();
+                } else {
+                    if (!resultBox.classList.contains('active') && !html5QrCode) {
+                        setTimeout(startScanner, 300);
                     }
                 }
-            }
-        });
-    });
+            });
 
-    // ========== INIT ==========
-    // Theme
-    if (localStorage.getItem('qr_theme') === 'light') {
-        darkMode = false;
-        document.body.classList.add('light-mode');
-        document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
-    }
+            // ========== BEFORE UNLOAD ==========
+            window.addEventListener('beforeunload', () => {
+                stopScanner();
+            });
 
-    // PIN settings visibility
-    if (settings.pinLock) {
-        document.getElementById('pinSettings').style.display = 'flex';
-        if (storedPin === '') {
-            storedPin = '1234';
-            localStorage.setItem(PIN_KEY, storedPin);
-        }
-        document.getElementById('currentPinDisplay').textContent = '****';
-    }
+            console.log('🚀 QR Pro v4.1 - Camera switching fixed!');
+            console.log('📌 Facing mode:', facing);
 
-    // Render history
-    renderHistory();
+        })();
+    </script>
 
-    // Update counts
-    scanCountEl.textContent = scanCount;
-    favCount.textContent = favorites.length;
-    favCountBadge.textContent = `⭐ ${favorites.length}`;
-
-    // Check PIN before starting
-    if (settings.pinLock && storedPin) {
-        pinOverlay.classList.add('show');
-    } else {
-        startScanner();
-    }
-
-    // ========== VISIBILITY ==========
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-            stopScanner();
-        } else {
-            if (!resultBox.classList.contains('active') && !pinOverlay.classList.contains('show')) {
-                startScanner();
-            }
-        }
-    });
-
-    // ========== BEFORE UNLOAD ==========
-    window.addEventListener('beforeunload', () => {
-        stopScanner();
-    });
-
-    console.log('🚀 QR Pro Max v4.0 লোড হয়েছে!');
-    console.log('📌 সব ফিচার: স্ক্যান, জেনারেটর, ইতিহাস, ফেভারিট, PIN লক, কন্টিনিউয়াস, রিপোর্ট, অনুবাদ, ভয়েস রিডিং');
-
-})();
-</script>
 </body>
-  </html>
+    </html>
